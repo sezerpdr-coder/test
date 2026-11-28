@@ -6,9 +6,9 @@ on:
     branches:
       - main
   schedule:
-    # Her 15 dakikada bir kontrol eder.
+    # Her 59 dakikada bir kontrol eder.
     # GitHub Actions saatleri UTC'dir; timezone ile Türkiye saati kullanılır.
-    - cron: "*/15 * * * *"
+    - cron: "*/59 * * * *"
       timezone: "Europe/Istanbul"
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
 
       - name: Yeni Google Sheets CSV verisini indir
         env:
-          SHEET_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJGrjAenuW9Z9K_sFKENg1t4LtHjUIYWh1rwQFZin1IA_dnwIIGllmTmoy-hOiwAKSgsOqAxwF_cG0/pub?output=csv"
+          SHEET_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSzRONoCaec4iJ_0vW7rDVpbg0t-TjDelInnNfop71qGFksbEZFUUoMC99otyAs6xMlVZ8z3aCKK0C8/pub?gid=0&single=true&output=csv"
         run: |
           set -e
           curl --fail --location --silent --show-error \
